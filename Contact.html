@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes | الحجز الملكي</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --bg-dark: #05070a;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            padding-top: 120px;
+            background: radial-gradient(circle at top, #1a2027 0%, #05070a 100%);
+            overflow-x: hidden;
+            top: 0 !important;
+            position: static !important;
+        }
+
+        /* ================= إخفاء شريط جوجل ================= */
+        iframe.goog-te-banner-frame,
+        .goog-te-banner-frame,
+        .goog-te-banner,
+        .skiptranslate,
+        #goog-gt-tt,
+        .goog-te-balloon-frame,
+        .goog-logo-link,
+        .goog-te-gadget span,
+        #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            opacity: 0 !important;
+        }
+
+        body { top: 0 !important; }
+
+        /* ================= CUSTOM TRANSLATE — نفس index.html ================= */
+
+        .custom-translate-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .translate-trigger-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.3s ease;
+        }
+
+        .translate-trigger-btn:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .custom-lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 120%;
+            left: 0;
+            background: #0a0e12;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            min-width: 160px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 9999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            padding: 5px 0;
+        }
+
+        .custom-lang-dropdown.show { display: block; }
+
+        .custom-lang-option {
+            color: #fff;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .custom-lang-option:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        .custom-lang-dropdown::-webkit-scrollbar { width: 6px; }
+        .custom-lang-dropdown::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(10, 14, 18, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        nav h2 {
+            color: var(--gold);
+            margin: 0;
+            font-weight: 900;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ================= FORM ================= */
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto 80px auto;
+            padding: 60px;
+            background: var(--glass);
+            border-radius: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+            width: 90%;
+        }
+
+        #dynamic-title {
+            color: var(--gold);
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            text-align: right;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            color: white;
+            font-family: 'Cairo';
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: 0.3s;
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2) !important;
+            font-weight: 300;
+        }
+
+        /* ================= STAR RATING SYSTEM ================= */
+        .rating-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        
+        .stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: color 0.25s ease, transform 0.2s ease;
+        }
+
+        .stars label:hover,
+        .stars label:hover ~ label,
+        .stars input:checked ~ label {
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        .stars label:active {
+            transform: scale(0.9);
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .btn-huge {
+            grid-column: span 2;
+            padding: 22px;
+            margin-top: 30px;
+            background: var(--gold);
+            color: black;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn-huge:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px var(--gold);
+        }
+
+        /* ================= ALERT ================= */
+
+        .royal-alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .royal-alert-box {
+            background: #0a0e14;
+            border: 1px solid var(--gold);
+            padding: 50px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-sizing: border-box;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        .royal-alert-box h3 { color: var(--gold); font-size: 1.8rem; margin-top: 0; }
+        .royal-alert-box p  { color: #ccc; line-height: 1.8; font-size: 1.1rem; }
+
+        .btn-close-alert {
+            background: var(--gold);
+            border: none;
+            color: black;
+            padding: 12px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-family: 'Cairo';
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        .btn-close-alert:hover { background: white; transform: translateY(-3px); }
+
+        .alert-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+
+        /* ================= SCROLL BTN ================= */
+
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gold);
+            color: black;
+            font-size: 1.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 5000;
+            display: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(212,175,55,0.4);
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 35px rgba(212,175,55,0.7);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 10px; padding: 15px 5%; }
+            nav ul { gap: 15px; flex-direction: column; }
+            .contact-container { padding: 40px 20px; margin-top: 20px; }
+            .booking-form { grid-template-columns: 1fr; }
+            .full-width, .btn-huge { grid-column: span 1; }
+            .btn-huge { font-size: 1.1rem; padding: 18px; }
+            .scroll-top-btn { width: 55px; height: 55px; font-size: 1.4rem; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>LOVING HOMES 🐾</h2>
+    <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="Packages.html">الباقات</a></li>
+        <li><a href="Suites.html">الإقامة</a></li>
+        <li><a href="Services.html">الخدمات والترفيه</a></li>
+        <li><a href="Team.html">الأطباء والمدربين</a></li>
+        <li><a href="About.html">من نحن</a></li>
+        <li><a href="contact.html" style="color: var(--gold); font-weight: 900;">تواصل معنا</a></li>
+        <li>
+            <div class="custom-translate-container">
+                <div class="translate-trigger-btn" onclick="toggleLangMenu(event)">
+                    <span>🌐</span> Language
+                </div>
+                <div class="custom-lang-dropdown" id="langDropdown">
+                    <div class="custom-lang-option" onclick="changeLanguage('ar')">العربية</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('en')">English</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('es')">Español</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('fr')">Français</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('de')">Deutsch</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('zh-CN')">简体中文</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('ru')">Русский</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('tr')">Türkçe</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('it')">Italiano</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('pt')">Português</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('ja')">日本語</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('ko')">한국어</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('hi')">हिन्दी</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('fa')">فارسی</div>
+                    <div class="custom-lang-option" onclick="changeLanguage('ur')">اُردُو</div>
+                </div>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+<div id="google_translate_element"></div>
+
+<div class="contact-container">
+
+    <h1 id="dynamic-title">طلب حجز ملكي</h1>
+
+    <p id="dynamic-subtitle">
+        يرجى تزويدنا بالتفاصيل لنقوم بتجهيز الجناح المثالي
+    </p>
+
+    <form class="booking-form" id="mainForm" novalidate>
+
+        <div class="form-group full-width">
+            <label>إسم العميل بالكامل</label>
+            <input type="text" id="clientName" placeholder="تفضل بإدخال الإسم الكريم كاملاً" required>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="emailInput" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>إختر الباقة الملكية</label>
+            <select id="packageSelect" required>
+                <option value="" disabled selected style="background:#0a0e14;">اضغط لاختيار الباقة</option>
+                <option value="day"     style="background:#0a0e14;">باقة اليوم (2,500 دينار / للكلب)</option>
+                <option value="classic" style="background:#0a0e14;">الباقة الكلاسيكية (6,000 دينار / للكلب)</option>
+                <option value="premium" style="background:#0a0e14;">الباقة المميزة (12,500 دينار / للكلب)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>إختر الجناح الفاخر</label>
+            <select id="suiteSelect" required>
+                <option value="" disabled selected style="background:#0a0e14;">اضغط لاختيار الجناح</option>
+                <option value="gold" style="background:#0a0e14;">الغرفة الذهبية (+500 دينار / للكلب)</option>
+                <option value="royal" style="background:#0a0e14;">الجناح الملكي (+1,500 دينار / للكلب)</option>
+                <option value="vip" style="background:#0a0e14;">صالة كبار الشخصيات VIP (+3,000 دينار / للكلب)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>كم عدد الكلاب؟</label>
+            <input type="number" id="dogCount" min="1" placeholder="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>إختر طبيبًا خاصًا (اختياري)</label>
+            <select id="doctorSelect">
+                <option value="none" selected style="background:#0a0e14;">لا أرغب باختيار طبيب معين</option>
+                <option value="سارة التميمي" style="background:#0a0e14;">د. سارة التميمي</option>
+                <option value="يوسف الهاشمي" style="background:#0a0e14;">كبير الأطباء د. يوسف الهاشمي</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>إختر مدربًا خاصًا (اختياري)</label>
+            <select id="trainerSelect">
+                <option value="none" selected style="background:#0a0e14;">لا أرغب باختيار مدرب معين</option>
+                <option value="خالد منصور" style="background:#0a0e14;">المدرب خالد منصور</option>
+                <option value="عمر عبدالله" style="background:#0a0e14;">المدرب عمر عبدالله</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>تاريخ الدخول (الاستلام)</label>
+            <input type="date" id="checkInDate" required style="color-scheme: dark;">
+        </div>
+
+        <div class="form-group">
+            <label>أسماء الكلاب المحبوبة</label>
+            <textarea id="dogNames" rows="3" placeholder="تفضل بكتابة الأسماء هنا..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>أعمار الكلاب</label>
+            <textarea id="dogAges" rows="3" placeholder="تفضل بكتابة الأعمار هنا..." required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>توصيات خاصة</label>
+            <textarea id="specialNotes" rows="4" placeholder="أخبرنا بما يحبه أليفك ليشعر وكأنه في منزله..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>تقييم جودة الخدمة المتوقعة</label>
+            <div class="rating-wrapper">
+                <div class="stars">
+                    <input type="radio" id="star5" name="rating" value="5">
+                    <label for="star5" title="ممتاز جداً - 5 نجوم">★</label>
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" title="ممتاز - 4 نجوم">★</label>
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" title="جيد جداً - 3 نجوم">★</label>
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" title="جيد - 2 نجوم">★</label>
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" title="مقبول - نجمة واحدة">★</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group full-width"
+             style="background: rgba(212, 175, 55, 0.05);
+                    padding: 20px;
+                    border-radius: 20px;
+                    border: 1px dashed var(--gold);
+                    text-align: center;
+                    margin-top: 15px;">
+            <h3 style="color: var(--gold); margin: 0; font-size: 1.4rem;">
+                الفاتورة التقديرية الإجمالية:
+                <span id="totalPriceDisplay">0</span>
+                دينار أردني
+            </h3>
+        </div>
+
+        <button type="submit" class="btn-huge">
+            تأكيد الحجز الفاخر
+        </button>
+
+    </form>
+</div>
+
+<div class="royal-alert-overlay" id="royalAlert">
+    <div class="royal-alert-box">
+        <span id="alertIcon" class="alert-icon">✨</span>
+        <h3 id="alertTitle">عذراً سيدي / سيدتي</h3>
+        <p id="alertMessage">لقد حدثت مشكلة بسيطة في إدخال البيانات...</p>
+        <button class="btn-close-alert" onclick="closeAlert()">موافق</button>
+    </div>
+</div>
+
+<button id="scrollTopBtn" class="scroll-top-btn">↑</button>
+
+<script type="text/javascript">
+
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        includedLanguages: 'ar,en,es,fr,de,zh-CN,ru,tr,it,pt,ja,ko,hi,fa,ur'
+    }, 'google_translate_element');
+
+    const savedLang = localStorage.getItem('selectedLang');
+    if (savedLang && savedLang !== 'ar') {
+        const interval = setInterval(() => {
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = savedLang;
+                select.dispatchEvent(new Event('change'));
+                clearInterval(interval);
+            }
+        }, 300);
+    }
+}
+
+function toggleLangMenu(event) {
+    event.stopPropagation();
+    document.getElementById("langDropdown").classList.toggle("show");
+}
+
+function changeLanguage(langCode) {
+    localStorage.setItem('selectedLang', langCode);
+    var googleSelect = document.querySelector('.goog-te-combo');
+    if (googleSelect) {
+        googleSelect.value = langCode;
+        googleSelect.dispatchEvent(new Event('change'));
+    } else {
+        alert("يرجى الانتظار ثانية حتى يتم تحميل محرك الترجمة بالكامل.");
+    }
+    document.getElementById("langDropdown").classList.remove("show");
+}
+
+window.onclick = function(event) {
+    if (!event.target.matches('.translate-trigger-btn') && !event.target.matches('.translate-trigger-btn *')) {
+        var dropdowns = document.getElementsByClassName("custom-lang-dropdown");
+        for (var i = 0; i < dropdowns.length; i++) {
+            if (dropdowns[i].classList.contains('show')) {
+                dropdowns[i].classList.remove('show');
+            }
+        }
+    }
+}
+
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const form = document.getElementById("mainForm");
+        const alertBox = document.getElementById("royalAlert");
+        const alertTitle = document.getElementById("alertTitle");
+        const alertMessage = document.getElementById("alertMessage");
+        const alertIcon = document.getElementById("alertIcon");
+        const emailInput = document.getElementById("emailInput");
+
+        const packageSelect = document.getElementById("packageSelect");
+        const suiteSelect = document.getElementById("suiteSelect");
+        const dogCountInput = document.getElementById("dogCount");
+        const totalPriceDisplay = document.getElementById("totalPriceDisplay");
+
+        // مصفوفة أسعار الباقات
+        const packagePrices = {
+            "day": 2500,
+            "classic": 6000,
+            "premium": 12500
+        };
+
+        // مصفوفة أسعار الأجنحة الإضافية
+        const suitePrices = {
+            "gold": 500,
+            "royal": 1500,
+            "vip": 3000
+        };
+
+        // معادلة الحساب المحدثة: (سعر الباقة + سعر الجناح) * عدد الكلاب
+        function calculateTotal() {
+            const selectedPackage = packageSelect.value;
+            const selectedSuite = suiteSelect.value;
+            const count = parseInt(dogCountInput.value) || 0;
+
+            let packageCost = packagePrices[selectedPackage] || 0;
+            let suiteCost = suitePrices[selectedSuite] || 0;
+
+            if (selectedPackage && selectedSuite && count > 0) {
+                totalPriceDisplay.textContent = (packageCost + suiteCost) * count;
+            } else {
+                totalPriceDisplay.textContent = 0;
+            }
+        }
+
+        packageSelect.addEventListener("change", calculateTotal);
+        suiteSelect.addEventListener("change", calculateTotal);
+        dogCountInput.addEventListener("input", calculateTotal);
+
+        // قراءة المعاملات الممررة من الصفحات السابقة تلقائياً (الباقات أو الأجنحة)
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlPackage = urlParams.get('package');
+        const urlSuite = urlParams.get('suite');
+        
+        // استعادة الجناح إذا تم اختياره من صفحة الأجنحة عبر LocalStorage أو الروابط
+        const localSuite = localStorage.getItem('selectedSuite');
+
+        if (urlPackage && packagePrices[urlPackage]) {
+            packageSelect.value = urlPackage;
+        }
+        
+        if (urlSuite && suitePrices[urlSuite]) {
+            suiteSelect.value = urlSuite;
+        } else if (localSuite && suitePrices[localSuite]) {
+            suiteSelect.value = localSuite;
+            localStorage.removeItem('selectedSuite'); // تنظيف بعد الاختيار
+        }
+
+        calculateTotal();
+
+        window.closeAlert = function () {
+            alertBox.style.display = "none";
+        };
+
+        function showAlert(title, message, icon) {
+            alertTitle.innerHTML = title;
+            alertMessage.innerHTML = message;
+            alertIcon.innerHTML = icon;
+            alertBox.style.display = "flex";
+        }
+
+        emailInput.addEventListener("blur", function() {
+            const emailValue = emailInput.value.trim();
+            if (emailValue !== "" && !emailValue.includes("@")) {
+                showAlert("تنبيه ملكي 📧", "عذراً سيدي/سيدتي، البريد الإلكتروني يجب أن يحتوي على الرمز (@).", "✨");
+                emailInput.style.border = "1px solid #ff4d4d";
+            } else {
+                emailInput.style.border = "";
+            }
+        });
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let errors = [];
+            const email = emailInput.value.trim();
+
+            const requiredFields = form.querySelectorAll("input[required], textarea[required], select[required]");
+
+            requiredFields.forEach(field => {
+                if (field.value.trim() === "") {
+                    field.style.border = "1px solid #ff4d4d";
+                    if (!errors.includes("نرجو تعبئة جميع الحقول المطلوبة واختيار الباقة والجناح.")) {
+                        errors.push("نرجو تعبئة جميع الحقول المطلوبة واختيار الباقة والجناح.");
+                    }
+                } else {
+                    field.style.border = "";
+                }
+            });
+
+            if (email !== "" && !email.includes("@")) {
+                errors.push("البريد الإلكتروني غير مكتمل.");
+            }
+
+            if (errors.length > 0) {
+                showAlert("عذراً سيدي / سيدتي", errors.join("<br><br>"), "✨");
+                return;
+            }
+
+            // قراءة تقييم النجوم المختار (اختياري)
+            const selectedRating = form.querySelector('input[name="rating"]:checked');
+            const ratingValue = selectedRating ? selectedRating.value : "لم يتم التقييم";
+
+            showAlert(
+                "تم استلام طلبكم الملكي 👑",
+                "شكراً لثقتكم بنا.<br>تقييم الخدمة المتوقع: " + ratingValue + " نجوم.<br><br><b>قيمة الفاتورة الإجمالية: " + totalPriceDisplay.textContent + " دينار أردني.</b>",
+                "🐾"
+            );
+
+            form.reset();
+            totalPriceDisplay.textContent = 0;
+        });
+
+    });
+
+    // زر الرجوع للأعلى
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    window.addEventListener("scroll", () => {
+        scrollTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+
+    scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+</script>
+
+</body>
+</html>

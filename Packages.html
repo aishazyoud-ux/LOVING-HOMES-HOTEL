@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes | باقات الإقامة الملكية</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --bg-dark: #05070a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            padding-top: 100px;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            top: 0 !important;
+            position: static !important;
+        }
+
+        /* ================= إخفاء شريط جوجل ================= */
+        iframe.goog-te-banner-frame,
+        .goog-te-banner-frame,
+        .goog-te-banner,
+        .skiptranslate,
+        #goog-gt-tt,
+        .goog-te-balloon-frame,
+        .goog-logo-link,
+        .goog-te-gadget span,
+        #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            opacity: 0 !important;
+        }
+
+        body { top: 0 !important; }
+
+        /* ================= CUSTOM TRANSLATE — نفس index.html ================= */
+        .custom-translate-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .translate-trigger-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.3s ease;
+        }
+
+        .translate-trigger-btn:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .custom-lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 120%;
+            left: 0;
+            background: #0a0e12;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            min-width: 160px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 9999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            padding: 5px 0;
+        }
+
+        .custom-lang-dropdown.show {
+            display: block;
+        }
+
+        .custom-lang-option {
+            color: #fff;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .custom-lang-option:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        .custom-lang-dropdown::-webkit-scrollbar { width: 6px; }
+        .custom-lang-dropdown::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* ================= NAVBAR ================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(10, 14, 18, 0.9);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav h2 {
+            color: var(--gold);
+            margin: 0;
+            font-weight: 900;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--gold); }
+
+        /* ================= CONTAINER ================= */
+        .container {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .container h1 {
+            color: var(--gold);
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        /* ================= CARDS ================= */
+        .packages-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 35px;
+            overflow: hidden;
+            width: 350px;
+            max-width: 100%;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+        }
+
+        .package-card:hover .card-image img { transform: scale(1.1); }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+            font-weight: 900;
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .package-price span {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .package-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .package-card ul li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .package-card ul li::before {
+            content: '✦ ';
+            color: var(--gold);
+            margin-left: 8px;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn-select {
+            display: block;
+            padding: 16px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn-select:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 25px var(--gold);
+        }
+
+        /* ================= FEATURED ================= */
+        .featured {
+            border: 2px solid var(--gold);
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: black;
+            padding: 6px 18px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* ================= COMPARISON TABLE ================= */
+        .comparison-section {
+            margin-top: 100px;
+            padding-top: 50px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .comparison-title {
+            color: var(--gold);
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+        }
+
+        .table-responsive { overflow-x: auto; }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .comparison-table th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .comparison-table tr:hover { background: rgba(212, 175, 55, 0.02); }
+
+        .check-icon { color: var(--gold); font-weight: 900; }
+
+        /* ================= SCROLL BUTTON ================= */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gold);
+            color: black;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+        }
+
+        .scroll-top-btn.show { opacity: 1; visibility: visible; }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.7);
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .packages-wrapper { gap: 30px; }
+            .package-card { width: 45%; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-top: 140px; }
+            nav { flex-direction: column; gap: 15px; padding: 20px; }
+            nav ul { flex-direction: column; gap: 15px; }
+            .package-card { width: 100%; }
+            .card-image { height: 200px; }
+            .package-card h3 { font-size: 1.5rem; }
+            .btn-select { font-size: 1rem; padding: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 40px 5%; }
+            .container h1 { font-size: 1.8rem; }
+            .card-content { padding: 20px; }
+            .card-image { height: 180px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>LOVING HOMES 🐾</h2>
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="Packages.html" style="color: var(--gold); font-weight: 900;">الباقات</a></li>
+            <li><a href="Suites.html">الإقامة</a></li>
+            <li><a href="Services.html">الخدمات والترفيه</a></li>
+            <li><a href="Team.html">الأطباء والمدربين</a></li>
+            <li><a href="About.html">من نحن</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li>
+                <div class="custom-translate-container">
+                    <div class="translate-trigger-btn" onclick="toggleLangMenu(event)">
+                        <span>🌐</span> Language
+                    </div>
+                    <div class="custom-lang-dropdown" id="langDropdown">
+                        <div class="custom-lang-option" onclick="changeLanguage('ar')">العربية</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('en')">English</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('es')">Español</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('fr')">Français</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('de')">Deutsch</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('zh-CN')">简体中文</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('ru')">Русский</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('tr')">Türkçe</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('it')">Italiano</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('pt')">Português</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('ja')">日本語</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('ko')">한국어</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('hi')">हिन्दी</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('fa')">فارسی</div>
+                        <div class="custom-lang-option" onclick="changeLanguage('ur')">اُردُو</div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="google_translate_element"></div>
+
+    <div class="container">
+
+        <h1>باقات الإقامة الملكية النخبوية</h1>
+
+        <div class="packages-wrapper">
+
+            <div class="package-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=2070&auto=format&fit=crop" alt="Active Dog Playing">
+                </div>
+                <div class="card-content">
+                    <h3>باقة اليوم</h3>
+                    <div class="package-price">دينار2,500 <span>/ لليلة</span></div>
+                    <ul>
+                        <li>المشي مرتين يومياً في الهواء الطلق</li>
+                        <li>منطقة لعب خارجية مجهزة بالكامل</li>
+                        <li>مسار الرشاقة والتدريبات البدنية</li>
+                        <li>نشاط حفر الرمل الممتع والمحفز</li>
+                    </ul>
+                    <a href="contact.html?package=day" class="btn-select" data-package="day">Book Now</a>
+                </div>
+            </div>
+
+            <div class="package-card featured">
+                <div class="badge">الأكثر فخامة ونفوذاً</div>
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=2069&auto=format&fit=crop" alt="Luxury Dog Spa">
+                </div>
+                <div class="card-content">
+                    <h3>الباقة المميزة الملكية</h3>
+                    <div class="package-price" style="color: var(--gold);">دينار12,500 <span>/ لليلة</span></div>
+                    <ul>
+                        <li>المشي 4 مرات يومياً (نزهات استكشافية خاصة)</li>
+                        <li>مساحة عشبية مستقلة وجناح ملكي خاص</li>
+                        <li>بث مباشر وتحديثات وصور بدقة 4K لحظة بلحظة</li>
+                        <li>وجبات ومكافآت غذائية من إعداد شيف متخصص</li>
+                        <li>رعاية ومراقبة طبية VIP على مدار الساعة</li>
+                    </ul>
+                    <a href="contact.html?package=premium" class="btn-select" style="background:var(--gold); color:black;" data-package="premium">Book Now</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=1974&auto=format&fit=crop" alt="Happy Relaxed Dog">
+                </div>
+                <div class="card-content">
+                    <h3>الكلاسيكية الفاخرة</h3>
+                    <div class="package-price">دينار6,000 <span>/ لليلة</span></div>
+                    <ul>
+                        <li>المشي 3 مرات يومياً بانتظام</li>
+                        <li>حظيرة لعب داخلية واسعة ومكيفة بالكامل</li>
+                        <li>بيئة هادئة جداً ومعزولة مخصصة للاسترخاء</li>
+                        <li>جلسة تنظيف، سبا، وعناية يومية شاملة</li>
+                    </ul>
+                    <a href="contact.html?package=classic" class="btn-select" data-package="classic">Book Now</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="comparison-section">
+            <h2 class="comparison-title">مقارنة المزايا والاستثمارات الملكية</h2>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>الميزة الإضافية</th>
+                            <th>باقة اليوم</th>
+                            <th>الكلاسيكية الفاخرة</th>
+                            <th>المميزة الملكية ✨</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>السعر لليلة الواحدة</td>
+                            <td style="font-weight:bold; color:#fff;">دينار 2,500</td>
+                            <td style="font-weight:bold; color:#fff;">دينار 6,000</td>
+                            <td style="font-weight:bold; color:var(--gold);">دينار 12,500</td>
+                        </tr>
+                        <tr>
+                            <td>عدد مرات المشي اليومي</td>
+                            <td>مرتين</td>
+                            <td>3 مرات</td>
+                            <td>4 مرات (استكشافية)</td>
+                        </tr>
+                        <tr>
+                            <td>منطقة لعب مكيفة</td>
+                            <td><span class="check-icon">✓</span></td>
+                            <td><span class="check-icon">✓</span></td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>جناح ومساحة عشبية مستقلة</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>بث مباشر 4K وتحديثات 24/7</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>جلسة سبا وعناية شاملة</td>
+                            <td>—</td>
+                            <td><span class="check-icon">✓</span></td>
+                            <td><span class="check-icon">✓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ar',
+                includedLanguages: 'ar,en,es,fr,de,zh-CN,ru,tr,it,pt,ja,ko,hi,fa,ur'
+            }, 'google_translate_element');
+
+            const savedLang = localStorage.getItem('selectedLang');
+            if (savedLang && savedLang !== 'ar') {
+                const interval = setInterval(() => {
+                    const select = document.querySelector('.goog-te-combo');
+                    if (select) {
+                        select.value = savedLang;
+                        select.dispatchEvent(new Event('change'));
+                        clearInterval(interval);
+                    }
+                }, 300);
+            }
+        }
+
+        function toggleLangMenu(event) {
+            event.stopPropagation();
+            document.getElementById("langDropdown").classList.toggle("show");
+        }
+
+        function changeLanguage(langCode) {
+            localStorage.setItem('selectedLang', langCode);
+            var googleSelect = document.querySelector('.goog-te-combo');
+            if (googleSelect) {
+                googleSelect.value = langCode;
+                googleSelect.dispatchEvent(new Event('change'));
+            } else {
+                alert("يرجى الانتظار ثانية حتى يتم تحميل محرك الترجمة بالكامل.");
+            }
+            document.getElementById("langDropdown").classList.remove("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.translate-trigger-btn') && !event.target.matches('.translate-trigger-btn *')) {
+                var dropdowns = document.getElementsByClassName("custom-lang-dropdown");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    if (dropdowns[i].classList.contains('show')) {
+                        dropdowns[i].classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        /* ================= SAVE PACKAGE ================= */
+        document.querySelectorAll('.btn-select').forEach(button => {
+            button.addEventListener('click', function() {
+                const chosenPackage = this.getAttribute('data-package');
+                localStorage.setItem('selectedPackage', chosenPackage);
+            });
+        });
+
+        /* ================= SCROLL BUTTON ================= */
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add("show");
+            } else {
+                scrollTopBtn.classList.remove("show");
+            }
+        });
+
+        scrollTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+
+</html>

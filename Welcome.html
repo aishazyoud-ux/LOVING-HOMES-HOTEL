@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | Loving Homes Luxury Pet Hotel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cairo:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #05070a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* الخلفية */
+        .bg-overlay {
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(20, 30, 48, 0.5) 0%, rgba(5, 7, 10, 1) 100%),
+                        url('https://images.unsplash.com/photo-1513284149443-63138f5832a4?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+            animation: slowZoom 20s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* الحاوية */
+        .container {
+            text-align: center;
+            z-index: 2;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 85%;
+            animation: slideUp 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            padding: 5px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 0;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin: 20px 0 40px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .enter-btn {
+            padding: 15px 50px;
+            font-size: 18px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .enter-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            p {
+                font-size: 0.9rem;
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                width: 110px;
+                height: 110px;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+
+            .enter-btn {
+                padding: 12px 35px;
+                font-size: 16px;
+            }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+            
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<div class="container">
+    <img src="Loving Homes.png" class="logo">    
+    <h1>Loving Homes</h1>
+    <p>Where Loyalty Meets Luxury 🐾</p>
+    
+    <button class="enter-btn" onclick="enterSite()">Explore the Hotel</button>
+</div>
+
+<script>
+    function enterSite() {
+        const container = document.querySelector('.container');
+        
+        container.style.opacity = '0';
+        container.style.transition = '0.5s';
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
